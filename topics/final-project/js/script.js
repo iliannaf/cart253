@@ -4,8 +4,8 @@
  *
  * 5 mini games that the user can choose from
  * Game 1: Starry Sky - Creating constellations
- * Game 2: Air Hockey - A game of air hockey
- * Game 3: TicTacToe - A game of TicTacToe
+ * Game 2: Bee Hockey - A bee themed game of hockey
+ * Game 3: Astral TicTacToe - An astral themed game of TicTacToe
  *
  */
 
@@ -274,12 +274,21 @@ function game3Page() {
   fill("black");
   textSize(25);
 
-  if (game3winner !== "") {
-    text(game3winner + " wins!", canvasW / 2, canvasH * 0.1);
+  // if (game3winner !== "") {
+  //   text(game3winner + " wins!", canvasW / 2, canvasH * 0.1);
+  if (game3winner === "X") {
+    text("Sun wins!", canvasW / 2, canvasH * 0.1);
+  } else if (game3winner === "O") {
+    text("Moon wins!", canvasW / 2, canvasH * 0.1);
   } else if (game3gameOver) {
     text("Tied", canvasW / 2, canvasH * 0.1);
   } else {
-    text("Player " + currentPlayer + "'s turn", canvasW / 2, canvasH * 0.1);
+    // text("Player " + currentPlayer + "'s turn", canvasW / 2, canvasH * 0.1);
+    if (currentPlayer === "X") {
+      text("Sun's turn!", canvasW / 2, canvasH * 0.1);
+    } else {
+      text("Moon's turn!", canvasW / 2, canvasH * 0.1);
+    }
   }
 
   // Draw grid
@@ -302,24 +311,24 @@ function game3Page() {
     );
   }
 
-  // Draw Xs and Os
+  // Draw sun and moon
   textSize(75);
   textAlign(CENTER, CENTER);
   noStroke();
 
+  // Draw suns and moons
   for (let row = 0; row < 3; row++) {
     for (let col = 0; col < 3; col++) {
-      if (board[row][col] === "X") {
-        fill("blue");
-      } else {
-        fill("red");
-      }
+      // Find the centre of each square
+      let x = boardX + col * cellSize + cellSize / 2;
+      let y = boardY + row * cellSize + cellSize / 2;
 
-      text(
-        board[row][col],
-        boardX + col * cellSize + cellSize / 2,
-        boardY + row * cellSize + cellSize / 2,
-      );
+      // Draw the correct symbol
+      if (board[row][col] === "X") {
+        drawSun(x, y);
+      } else if (board[row][col] === "O") {
+        drawMoon(x, y);
+      }
     }
   }
 
@@ -902,4 +911,42 @@ function restartGame3() {
   currentPlayer = "X";
   game3winner = "";
   game3gameOver = false;
+}
+
+function drawSun(x, y) {
+  push();
+  translate(x, y);
+
+  // Sun rays
+  stroke("orange");
+  strokeWeight(5);
+
+  for (let i = 0; i < 12; i++) {
+    push();
+    rotate((i * TWO_PI) / 12);
+    line(0, -25, 0, -38);
+    pop();
+  }
+
+  // Sun body
+  stroke("orange");
+  strokeWeight(2);
+  fill("yellow");
+  circle(0, 0, 50);
+  pop();
+}
+
+function drawMoon(x, y) {
+  push();
+  translate(x, y);
+
+  // Moon body
+  noStroke();
+  fill("mediumpurple");
+  circle(0, 0, 55);
+
+  // Crescent shape
+  fill("thistle");
+  circle(15, -10, 48);
+  pop();
 }
