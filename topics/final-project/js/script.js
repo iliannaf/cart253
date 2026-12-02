@@ -63,14 +63,14 @@ const game2player2 = {
 const game2target = {
   x: canvasW * 0.999,
   y: canvasH * 0.5,
-  size: 250,
+  size: 155,
   fill: "maroon",
 };
 
 const game2target2 = {
   x: canvasW * 0.001,
   y: canvasH * 0.5,
-  size: 250,
+  size: 155,
   fill: "navy",
 };
 
@@ -221,16 +221,16 @@ function startGame1() {
 
 // GAME 2
 function game2Page() {
-  background("silver");
+  background(178, 230, 163);
 
   // Draw the rink
   push();
-  stroke("black");
+  stroke("green");
   strokeWeight(2);
   line(canvasW / 2, 0, canvasW / 2, canvasH);
 
   noFill();
-  stroke("black");
+  stroke("green");
   ellipse(canvasW / 2, canvasH / 2, 300);
   pop();
 
@@ -468,27 +468,107 @@ function game2instructions() {
   text("IJKL to move", canvasW * 0.931, canvasH * 0.088);
 }
 
+// function drawGame2Player1() {
+//   push();
+//   noStroke();
+//   fill(game2player1.fill);
+//   ellipse(game2player1.x, game2player1.y, game2player1.size);
+//   pop();
+// }
+
 function drawGame2Player1() {
   push();
-  noStroke();
-  fill(game2player1.fill);
-  ellipse(game2player1.x, game2player1.y, game2player1.size);
+  translate(game2player1.x, game2player1.y);
+
+  // Wings
+  fill("salmon");
+  stroke("black");
+  ellipse(-15, -25, 22, 30);
+  ellipse(15, -25, 22, 30);
+
+  // Body
+  fill("gold");
+  ellipse(0, 0, 65, 55);
+
+  // Black stripes
+  stroke("black");
+  strokeWeight(7);
+  line(-10, -23, -10, 23);
+  line(10, -23, 10, 23);
+
+  // Eyes
+  strokeWeight(2);
+  fill("black");
+  circle(-10, -5, 5);
+  circle(10, -5, 5);
+
   pop();
 }
+
+// function drawGame2Player2() {
+//   push();
+//   noStroke();
+//   fill(game2player2.fill);
+//   ellipse(game2player2.x, game2player2.y, game2player2.size);
+//   pop();
+// }
 
 function drawGame2Player2() {
   push();
-  noStroke();
-  fill(game2player2.fill);
-  ellipse(game2player2.x, game2player2.y, game2player2.size);
+  translate(game2player2.x, game2player2.y);
+
+  // Wings
+  fill("lightblue");
+  stroke("black");
+  ellipse(-15, -25, 22, 30);
+  ellipse(15, -25, 22, 30);
+
+  // Body
+  fill("gold");
+  ellipse(0, 0, 65, 55);
+
+  // Black stripes
+  stroke("black");
+  strokeWeight(7);
+  line(-10, -23, -10, 23);
+  line(10, -23, 10, 23);
+
+  // Eyes
+  strokeWeight(2);
+  fill("black");
+  circle(-10, -5, 5);
+  circle(10, -5, 5);
+
   pop();
 }
 
+// function drawPuck() {
+//   push();
+//   noStroke();
+//   fill(puck.fill);
+//   ellipse(puck.x, puck.y, puck.size);
+//   pop();
+// }
+
 function drawPuck() {
   push();
+  translate(puck.x, puck.y);
+
+  // Flower petals
   noStroke();
-  fill(puck.fill);
-  ellipse(puck.x, puck.y, puck.size);
+  fill("blueviolet");
+
+  for (let i = 0; i < 6; i++) {
+    push();
+    rotate((i * TWO_PI) / 6);
+    ellipse(0, -17, 18, 25);
+    pop();
+  }
+
+  // Flower centre
+  fill("yellow");
+  circle(0, 0, 23);
+
   pop();
 }
 
@@ -545,19 +625,63 @@ function playerHitsPuck(player) {
   }
 }
 
+// function drawTarget() {
+//   push();
+//   noStroke();
+//   fill(game2target.fill);
+//   ellipse(game2target.x, game2target.y, game2target.size);
+//   pop();
+// }
+
 function drawTarget() {
   push();
+  translate(game2target.x, game2target.y);
+
+  stroke("saddlebrown");
+  strokeWeight(4);
+  fill("goldenrod");
+
+  // Stacked hive layers
+  ellipse(0, 35, 155, 90);
+  ellipse(0, 0, 135, 80);
+  ellipse(0, -35, 105, 70);
+  ellipse(0, -65, 65, 55);
+
+  // Entrance
+  fill("red");
   noStroke();
-  fill(game2target.fill);
-  ellipse(game2target.x, game2target.y, game2target.size);
+  ellipse(0, 45, 35);
+
   pop();
 }
 
+// function drawTarget2() {
+//   push();
+//   noStroke();
+//   fill(game2target2.fill);
+//   ellipse(game2target2.x, game2target2.y, game2target2.size);
+//   pop();
+// }
+
 function drawTarget2() {
   push();
+  translate(game2target2.x, game2target2.y);
+
+  stroke("saddlebrown");
+  strokeWeight(4);
+  fill("goldenrod");
+
+  // Stacked hive layers
+  ellipse(0, 35, 155, 90);
+  ellipse(0, 0, 135, 80);
+  ellipse(0, -35, 105, 70);
+  ellipse(0, -65, 65, 55);
+
+  // Entrance
+  fill("blue");
   noStroke();
-  fill(game2target2.fill);
-  ellipse(game2target2.x, game2target2.y, game2target2.size);
+  ellipse(0, 45, 35);
+
   pop();
 }
 
