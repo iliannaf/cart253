@@ -49,9 +49,18 @@ The next steps for my final project are to make the last two mini games and make
 
 ### Journal 3 - December 3, 2026 {#final-journal-3}
 
-<!-- Journal Text
+This week was the second week of working on the final project for CART253. Unfortunately, this was an extremely busy week for me, so I was not able to work on my project as much as I would have liked to. Instead of creating the fourth and fifth mini games, I dedicated the little time that I had to updating my second and third mini games. After reading the feedback that I received on Moodle for one of my journal entries, I agreed with the fact that these mini games were very generic and derivative.
 
-<img src="topics\version-control\version-control-workflow\images\starrySky2.png" alt="Starry Sky V2" width="600"> -->
+For my "Air Hockey" mini game, it looked just like a typical game of air hockey. Originally, that was exactly what I was going for, but looking at it now, it does seem kind of boring. I started thinking of different things that I could do to make it more original, so I settled on changing the designs of the player tokens, the puck and the goals. I wanted the game to have a theme, so came up with several versions. One of my ideas was to make the player tokens into hands, that were trying to hit the puck which would be a cookie, into the goals which would be mouths. I wanted to do this by using images, but I had a lot of trouble getting the images to load into my game, so instead I decided that I would come up with an idea that I could execute by drawing the objects in the code. In the end, I chose to do a bee themed hockey game, where two bees are fighting over a flower and trying to get it into their beehive.
+
+For my "TicTacToe" mini game, I felt the same way that I did about the "Air Hockey" mini game. It was definitely boring and looked like any other game like this. To make it more original, I thought about trying to add a new element/rule to the game, but since I already had some trouble with the original code, I decided to just change the graphics instead. Rather than using the usual Xs and Os for the game, I changed it to suns and moons.
+
+Even though I was not able to start working on my fourth and fifth mini games this week, I did start brainstorming possible ideas for what these games could be. For one of them, I would really like to try and make a platformer, where the player needs to collect enough items to win. Maybe they can't touch the floor or they need to restart? Still thinking of what I want to do.
+
+For next week, I still need to make the other two mini games for my project. I would also still like to come up with some new design ideas for the menu page. Originally, I wanted to use pictures of the actual mini games to make the buttons, but after all the problems I had trying to get pictures to work in my project, I think I need to think of a new idea.
+
+<img src="topics\version-control\version-control-workflow\images\BeeHockey.png" alt="Bee Hockey" width="600">
+<img src="topics\version-control\version-control-workflow\images\AstralTictactoe.png" alt="Astral TicTacToe" width="600">
 
 ---
 
