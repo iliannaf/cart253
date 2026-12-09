@@ -103,6 +103,59 @@ let cellSize = boardSize / 3;
 let boardX = canvasW / 2 - boardSize / 2;
 let boardY = canvasH / 2 - boardSize / 2;
 
+// Game 4
+const monkey = {
+  x: 80,
+  y: 520,
+  w: 45,
+  h: 60,
+  speed: 5,
+  velocityY: 0,
+  gravity: 0.6,
+  jumpPower: -13,
+  onGround: false,
+};
+
+let game4score = 0;
+let game4won = false;
+
+const game4floor = 680;
+
+let game4platforms = [
+  { x: 40, y: 590, w: 230, h: 20 },
+  { x: 330, y: 510, w: 190, h: 20 },
+  { x: 590, y: 430, w: 190, h: 20 },
+  { x: 850, y: 350, w: 200, h: 20 },
+  { x: 600, y: 270, w: 180, h: 20 },
+  { x: 320, y: 190, w: 190, h: 20 },
+  { x: 50, y: 110, w: 170, h: 20 },
+];
+
+let game4bananas = [];
+
+function resetGame4() {
+  monkey.x = 80;
+  monkey.y = 520;
+  monkey.velocityY = 0;
+  monkey.onGround = false;
+
+  game4score = 0;
+  game4won = false;
+
+  game4bananas = [
+    { x: 200, y: 555, collected: false },
+    { x: 370, y: 475, collected: false },
+    { x: 460, y: 475, collected: false },
+    { x: 630, y: 395, collected: false },
+    { x: 730, y: 395, collected: false },
+    { x: 900, y: 315, collected: false },
+    { x: 1000, y: 315, collected: false },
+    { x: 650, y: 235, collected: false },
+    { x: 380, y: 155, collected: false },
+    { x: 100, y: 75, collected: false },
+  ];
+}
+
 // SET UP
 function setup() {
   createCanvas(canvasW, canvasH);
@@ -111,6 +164,8 @@ function setup() {
   // Game 2
   game2score1 = 0;
   game2score2 = 0;
+  // Game 4
+  resetGame4();
 }
 
 // functions for each game page
@@ -343,9 +398,72 @@ function game3Page() {
 }
 
 // Game 4
+
 function game4Page() {
-  background("purple");
-  text("Game 4", canvasW / 2, canvasH / 2);
+  background("skyblue");
+
+  // Instructions
+  fill("black");
+  textAlign(CENTER);
+  textSize(18);
+  text("Use ARROWS to move. Press SPACE to jump.", canvasW / 2, 30);
+
+  // Score
+  textSize(25);
+  text("Bananas: " + game4score + " / 10", canvasW / 2, 75);
+
+  if (!game4won) {
+    moveMonkey();
+  }
+
+  // Draw platforms
+  for (let i = 0; i < game4platforms.length; i++) {
+    let p = game4platforms[i];
+
+    fill("saddlebrown");
+    stroke("black");
+    strokeWeight(2);
+    rect(p.x, p.y, p.w, p.h);
+
+    noStroke();
+    fill("forestgreen");
+    rect(p.x, p.y, p.w, 7);
+  }
+
+  // Draw bananas
+  for (let i = 0; i < game4bananas.length; i++) {
+    if (!game4bananas[i].collected) {
+      drawBanana(game4bananas[i].x, game4bananas[i].y);
+    }
+  }
+
+  // Draw monkey
+  drawMonkey();
+
+  // Draw deadly floor
+  noStroke();
+  fill("darkgreen");
+  rect(0, game4floor, canvasW, canvasH - game4floor);
+
+  fill("white");
+  textSize(15);
+  text("Don't touch the ground!", canvasW / 2, game4floor + 12);
+
+  // Winning message
+  if (game4won) {
+    fill(0, 0, 0, 180);
+    rect(0, 0, canvasW, canvasH);
+
+    fill("yellow");
+    textSize(55);
+    text("YOU WIN!", canvasW / 2, canvasH / 2 - 30);
+
+    fill("white");
+    textSize(25);
+    text("You collected all 10 bananas!", canvasW / 2, canvasH / 2 + 25);
+
+    text("Press SPACE to play again.", canvasW / 2, canvasH / 2 + 75);
+  }
 }
 
 // Game 5
@@ -393,6 +511,7 @@ function mousePressed() {
       dist(mouseX, mouseY, menuButton.x4, menuButton.y) <
       menuButton.size / 2
     ) {
+      resetGame4();
       currentPage = "game4";
     } else if (
       dist(mouseX, mouseY, menuButton.x5, menuButton.y) <
@@ -463,6 +582,17 @@ function keyPressed() {
   if (key === " " && currentPage === "game3") {
     restartGame3();
   }
+  
+  // Restart  / Jump Game 4
+  if (currentPage === "game4" && key === " ") {
+    if (game4won) {
+      resetGame4();
+    } else if (monkey.onGround) {
+      monkey.velocityY = monkey.jumpPower;
+      monkey.onGround = false;
+    }
+  }
+
 }
 
 // GAME 2
@@ -812,6 +942,7 @@ function keyUpHandler(event) {
 window.addEventListener("keydown", keyDownHandler);
 window.addEventListener("keyup", keyUpHandler);
 
+// Game 3
 function game3mousePressed() {
   if (game3gameOver || game3winner !== "") {
     return;
@@ -950,3 +1081,162 @@ function drawMoon(x, y) {
   circle(15, -10, 48);
   pop();
 }
+
+// Game 4
+function moveMonkey() {
+  // Move left and right
+  if (keyIsDown(LEFT_ARROW)) {
+    monkey.x -= monkey.speed;
+  }
+
+  if (keyIsDown(RIGHT_ARROW)) {
+    monkey.x += monkey.speed;
+  }
+
+  // Constrain monkey to canvas
+  monkey.x = constrain(monkey.x, 0, canvasW - monkey.w);
+
+  // Remember previous position
+  let previousBottom = monkey.y + monkey.h;
+
+  // Gravity
+  monkey.velocityY += monkey.gravity;
+  monkey.y += monkey.velocityY;
+
+  monkey.onGround = false;
+
+  // Check platform collisions
+  for (let i = 0; i < game4platforms.length; i++) {
+    let p = game4platforms[i];
+
+    let currentBottom = monkey.y + monkey.h;
+
+    if (
+      monkey.velocityY >= 0 &&
+      previousBottom <= p.y &&
+      currentBottom >= p.y &&
+      monkey.x + monkey.w > p.x &&
+      monkey.x < p.x + p.w
+    ) {
+      monkey.y = p.y - monkey.h;
+      monkey.velocityY = 0;
+      monkey.onGround = true;
+    }
+  }
+
+  // Check if monkey touches the floor
+  if (monkey.y + monkey.h >= game4floor) {
+    resetGame4();
+    return;
+  }
+
+  // Check banana collection
+  for (let i = 0; i < game4bananas.length; i++) {
+    let b = game4bananas[i];
+
+    if (!b.collected) {
+      let d = dist(
+        monkey.x + monkey.w / 2,
+        monkey.y + monkey.h / 2,
+        b.x,
+        b.y
+      );
+
+      if (d < 35) {
+        b.collected = true;
+        game4score++;
+      }
+    }
+  }
+
+  // Check for victory
+  if (game4score >= 10) {
+    game4won = true;
+  }
+}
+
+
+function drawMonkey() {
+  push();
+
+  let x = monkey.x;
+  let y = monkey.y;
+
+  // Tail
+  noFill();
+  stroke("saddlebrown");
+  strokeWeight(7);
+  bezier(x + 35, y + 40, x + 65, y + 35, x + 75, y + 5, x + 55, y + 5);
+  bezier(x + 55, y + 5, x + 40, y + 5, x + 43, y + 25, x + 55, y + 20);
+
+  // Body
+  noStroke();
+  fill("saddlebrown");
+  ellipse(x + 22, y + 38, 38, 42);
+
+  // Belly
+  fill("tan");
+  ellipse(x + 22, y + 42, 23, 27);
+
+  // Head
+  fill("saddlebrown");
+  circle(x + 22, y + 12, 42);
+
+  // Ears
+  circle(x + 2, y + 12, 15);
+  circle(x + 42, y + 12, 15);
+
+  // Face
+  fill("tan");
+  ellipse(x + 22, y + 15, 29, 28);
+
+  // Eyes
+  fill("black");
+  circle(x + 15, y + 9, 5);
+  circle(x + 29, y + 9, 5);
+
+  // Nose
+  fill("black");
+  ellipse(x + 22, y + 18, 7, 5);
+
+  // Smile
+  noFill();
+  stroke("black");
+  strokeWeight(2);
+  arc(x + 22, y + 21, 13, 9, 0, PI);
+
+  // Arms
+  stroke("saddlebrown");
+  strokeWeight(7);
+  line(x + 7, y + 32, x, y + 48);
+  line(x + 37, y + 32, x + 44, y + 48);
+
+  // Legs
+  line(x + 12, y + 52, x + 8, y + 60);
+  line(x + 32, y + 52, x + 36, y + 60);
+
+  pop();
+}
+
+function drawBanana(x, y) {
+  push();
+  translate(x, y);
+
+  // Banana shape
+  noFill();
+  stroke("gold");
+  strokeWeight(12);
+  arc(0, 0, 30, 40, 0, HALF_PI);
+
+  // Banana outline
+  stroke("orange");
+  strokeWeight(2);
+  arc(0, 0, 30, 40, 0, HALF_PI);
+
+  // Banana end
+  stroke("saddlebrown");
+  strokeWeight(6);
+  point(15, -4);
+  pop();
+}
+
