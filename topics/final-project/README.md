@@ -2,22 +2,36 @@
 
 Ilianna Faoro
 
-[View this project online](URL_FOR_THE_RUNNING_PROJECT)
+[View this project online](https://iliannaf.github.io/cart253/topics/final-project/index.html)
 
 ## Description
 
 This description should help the reader understand what the program is, anything they should know to be able to experience it (controls, special features, etc.), and what the desired user experience is. For example:
 
+This project is comprised of 5 different mini games.
+My hope is that anyone and everyone can find at least one game that they enjoy out of these five.
+The goal is to help people have fun!
+
+Each mini game has its own instructions written on its respective page. 
+Controls include using the mouse, as well as the keyboard.
+
+Game 1 - Starry Sky
+
+Game 2 - Bee Hockey
+
+Game 3 - Astral TicTacToe
+
+Game 4 - This Platformer is Bananas!
+
+Game 5 - Grizzly Maze
+
 ## Attribution
 
 This bit should attribute any code, assets or other elements used taken from other sources. For example:
 
-> - This project uses [p5.js](https://p5js.org).
-> - The clown image is a capture of the clown from the Apple emoji character set.
-> - The barking sound effect is "single dog bark 1" by crazymonke9 from freesound.org: https://freesound.org/people/crazymonke9/sounds/418107/
+This project uses [p5.js](https://p5js.org).
+Game 2 of this project was originally based on some code written by Pippin Barr from [this prototype](). 
 
 ## License
 
-This bit could include the license you want to apply to your work. For example:
-
-> This project is licensed under a Creative Commons Attribution ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en)) license with the exception of libraries and other components with their own licenses.
+This project is licensed under a Creative Commons Attribution ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en)) license with the exception of libraries and other components with their own licenses.
