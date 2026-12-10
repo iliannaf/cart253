@@ -7,6 +7,7 @@
  * Game 2: Bee Hockey - A bee themed game of hockey
  * Game 3: Astral TicTacToe - An astral themed game of TicTacToe
  * Game 4: This Platformer is Bananas! - A platformer involving a monkey collecting bananas
+ * Game 5: Grizzly Maze - 
  *
  */
 
@@ -119,7 +120,7 @@ const monkey = {
 
 let game4score = 0;
 let game4won = false;
-
+let game4bananas = [];
 const game4floor = 680;
 
 let game4platforms = [
@@ -133,8 +134,6 @@ let game4platforms = [
   { x: 50, y: 190, w: 100, h: 20 },
   { x: 220, y: 110, w: 100, h: 20 },
 ];
-
-let game4bananas = [];
 
 function resetGame4() {
   monkey.x = 80;
@@ -158,6 +157,31 @@ function resetGame4() {
     { x: 100, y: 375, collected: false },
   ];
 }
+
+// Game 5
+const bear = {
+  x: 1,
+  y: 1,
+}
+
+const maze = {
+  x: 150,
+  y: 90,
+  size: 60,
+}
+
+let game5won = false;
+let game5maze = [
+  "###############",
+  "#S....#.......#",
+  "#.##..#.#####.#",
+  "#.#...#.....#.#",
+  "#.#.#######.#.#",
+  "#.#.........#.#",
+  "#.#########...#",
+  "#...........#H#",
+  "###############",
+];
 
 // SET UP
 function setup() {
@@ -467,8 +491,62 @@ function game4Page() {
 // Game 5
 
 function game5Page() {
-  background("orange");
-  text("Game 5", canvasW / 2, canvasH / 2);
+  background("lightyellow");
+  moveBear();
+
+  // Title
+  fill("saddlebrown");
+  textAlign(CENTER);
+  textSize(35);
+  text("Grizzly Maze!", canvasW / 2, 40);
+
+  textSize(18);
+  fill("black");
+  text("Help Bear get to the honey. Use ARROWS to move.", canvasW / 2, 72);
+
+  // Draw maze
+  for (let row = 0; row < game5maze.length; row++) {
+    for (let col = 0; col < game5maze[row].length; col++) {
+
+      let x = maze.x + col * maze.size;
+      let y = maze.y + row * maze.size;
+
+      fill("wheat");
+      noStroke();
+      rect(x, y, maze.size, maze.size);
+
+      if (game5maze[row][col] === "#") {
+        fill("brown");
+        rect(x, y, maze.size, maze.size);
+      }
+    }
+  }
+
+  // Draw bear
+  drawBear(
+    maze.x + bear.x * maze.size + 30,
+    maze.y + bear.y * maze.size + 30
+  );
+
+  // Draw honey
+  drawHoney(
+    maze.x + 13 * maze.size + 30,
+    maze.y + 7 * maze.size + 30
+  );
+
+  // Winning screen
+  if (game5won) {
+    fill(0, 0, 0, 180);
+    rect(0, 0, canvasW, canvasH);
+
+    fill("yellow");
+    textSize(50);
+    text("YOU WIN!", canvasW / 2, canvasH / 2);
+
+    fill("white");
+    textSize(25);
+    text("Press SPACE to play again!", canvasW / 2, canvasH / 2 + 60);
+  }
 }
 
 // determine which page will be on screen
@@ -516,6 +594,7 @@ function mousePressed() {
       dist(mouseX, mouseY, menuButton.x5, menuButton.y) <
       menuButton.size / 2
     ) {
+      resetGame5();
       currentPage = "game5";
     }
   }
@@ -592,6 +671,10 @@ function keyPressed() {
     }
   }
 
+  // Game 5
+  if (currentPage === "game5" && key === " " && game5won) {
+    resetGame5();
+  }
 }
 
 // GAME 2
@@ -1198,7 +1281,7 @@ function drawMonkey() {
   fill("black");
   ellipse(x + 22, y + 18, 7, 3);
 
-  // Smile
+  // Mouth
   noFill();
   stroke("black");
   strokeWeight(2);
@@ -1239,3 +1322,110 @@ function drawBanana(x, y) {
   pop();
 }
 
+// GAME 5
+function drawBear(x, y) {
+  push();
+  translate(x, y);
+
+  // Ears
+  fill("saddlebrown");
+  stroke("black");
+  strokeWeight(2);
+  circle(-15, -17, 22);
+  circle(15, -17, 22);
+
+  // Inner ears
+  fill("tan");
+  circle(-15, -17, 12);
+  circle(15, -17, 12);
+
+  // Head
+  fill("saddlebrown");
+  circle(0, 0, 43);
+
+  // Face
+  fill("wheat");
+  ellipse(0, 9, 23, 17);
+
+  // Eyes
+  fill("white");
+  circle(-8, -7, 9);
+  circle(8, -7, 9);
+
+  // Inner eyes
+  fill("black");
+  circle(-8, -6, 2);
+  circle(8, -6, 2);
+
+  // Nose
+  fill("black");
+  ellipse(0, 5, 9, 7);
+
+  // Mouth
+  noFill();
+  stroke("black");
+  strokeWeight(2);
+  arc(0, 10, 12, 9, 0, PI);
+  pop();
+}
+
+function drawHoney(x, y) {
+  // Pot
+  fill("peru");
+  stroke("saddlebrown");
+  rect(x - 20, y - 10, 40, 35, 8);
+
+  // Honey
+  fill("gold");
+  ellipse(x, y - 10, 42, 12);
+
+  // Label
+  fill("yellow");
+  noStroke();
+  rect(x - 13, y + 2, 26, 12);
+
+  fill("black");
+  textAlign(CENTER);
+  textSize(9);
+  text("HONEY", x, y + 11);
+}
+
+function moveBear() {
+  if (game5won) {
+    return;
+  }
+
+  if (keyIsDown(UP_ARROW)) {
+    if (game5maze[bear.y - 1][bear.x] !== "#") {
+      bear.y--;
+    }
+  }
+
+  if (keyIsDown(DOWN_ARROW)) {
+    if (game5maze[bear.y + 1][bear.x] !== "#") {
+      bear.y++;
+    }
+  }
+
+  if (keyIsDown(LEFT_ARROW)) {
+    if (game5maze[bear.y][bear.x - 1] !== "#") {
+      bear.x--;
+    }
+  }
+
+  if (keyIsDown(RIGHT_ARROW)) {
+    if (game5maze[bear.y][bear.x + 1] !== "#") {
+      bear.x++;
+    }
+  }
+
+  if (game5maze[bear.y][bear.x] === "H") {
+    game5won = true;
+  }
+}
+
+function resetGame5() {
+  bear.x = 1;
+  bear.y = 1;
+  game5won = false;
+}
