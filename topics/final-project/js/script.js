@@ -229,83 +229,11 @@ function menuPage() {
   );
 
   // make buttons to start games
-
-  // Button 1
-  push();
-  fill(34, 39, 92);
-  noStroke();
-  circle(menuButton.x1, menuButton.y, menuButton.size);
-
-  fill("white");
-  circle(menuButton.x1 - 35, menuButton.y - 25, 4);
-  circle(menuButton.x1 - 10, menuButton.y - 40, 4);
-  circle(menuButton.x1 + 25, menuButton.y - 30, 4);
-  circle(menuButton.x1 + 40, menuButton.y + 5, 4);
-  circle(menuButton.x1 + 10, menuButton.y + 15, 4);
-  circle(menuButton.x1 - 30, menuButton.y + 30, 4);
-  circle(menuButton.x1 + 25, menuButton.y + 40, 4);
-  circle(menuButton.x1 - 5, menuButton.y + 45, 4);
-  circle(menuButton.x1 - 42, menuButton.y - 5, 4);
-  circle(menuButton.x1 + 5, menuButton.y - 5, 4);
-  pop();
-
-  // Button 2
-  push();
-  fill("green");
-  circle(menuButton.x2, menuButton.y, menuButton.size);
-  translate(menuButton.x2, menuButton.y + 5);
-  scale(1);
-
-  // Wings
-  fill("lightblue");
-  stroke("black");
-  ellipse(-15, -25, 22, 30);
-  ellipse(15, -25, 22, 30);
-
-  // body
-  fill("gold");
-  ellipse(0, 0, 65, 55);
-
-  // stripes
-  stroke("black");
-  strokeWeight(7);
-  line(-10, -23, -10, 23);
-  line(10, -23, 10, 23);
-
-  // Eyes
-  strokeWeight(2);
-  fill("black");
-  circle(-10, -5, 5);
-  circle(10, -5, 5);
-  pop();
-
-  // Button 3
-  push();
-  fill("thistle");
-  circle(menuButton.x3, menuButton.y, menuButton.size);
-  translate(menuButton.x3, menuButton.y);
-  scale(0.7);
-  drawSun(-30, 0);
-  drawMoon(30, 0);
-  pop();
-
-  // Button 4
-  push();
-  fill("plum");
-  circle(menuButton.x4, menuButton.y, menuButton.size);
-  translate(menuButton.x4 - 10, menuButton.y - 10);
-  scale(1.6);
- drawBanana(0, 0);
- pop();
-
- // Button 5
- push();
- fill("lightyellow");
- circle(menuButton.x5, menuButton.y, menuButton.size);
- translate(menuButton.x5, menuButton.y);
- scale(1.5);
- drawHoney(0, 0);
- pop();
+  makeButton1();
+  makeButton2();
+  makeButton3();
+  makeButton4();
+  makeButton5();
  }
 
 // GAME 1
@@ -1465,4 +1393,88 @@ function resetGame5() {
   bear.x = 1;
   bear.y = 1;
   game5won = false;
+}
+
+// Make buttons for home menu
+
+function makeButton1() {
+  push();
+  fill(34, 39, 92);
+  noStroke();
+  circle(menuButton.x1, menuButton.y, menuButton.size);
+
+  fill("white");
+  circle(menuButton.x1 - 35, menuButton.y - 25, 4);
+  circle(menuButton.x1 - 10, menuButton.y - 40, 4);
+  circle(menuButton.x1 + 25, menuButton.y - 30, 4);
+  circle(menuButton.x1 + 40, menuButton.y + 5, 4);
+  circle(menuButton.x1 + 10, menuButton.y + 15, 4);
+  circle(menuButton.x1 - 30, menuButton.y + 30, 4);
+  circle(menuButton.x1 + 25, menuButton.y + 40, 4);
+  circle(menuButton.x1 - 5, menuButton.y + 45, 4);
+  circle(menuButton.x1 - 42, menuButton.y - 5, 4);
+  circle(menuButton.x1 + 5, menuButton.y - 5, 4);
+  pop();
+}
+
+function makeButton2() {
+  push();
+  fill("green");
+  circle(menuButton.x2, menuButton.y, menuButton.size);
+  translate(menuButton.x2, menuButton.y + 5);
+  scale(1);
+
+  // Wings
+  fill("lightblue");
+  stroke("black");
+  ellipse(-15, -25, 22, 30);
+  ellipse(15, -25, 22, 30);
+
+  // body
+  fill("gold");
+  ellipse(0, 0, 65, 55);
+
+  // stripes
+  stroke("black");
+  strokeWeight(7);
+  line(-10, -23, -10, 23);
+  line(10, -23, 10, 23);
+
+  // Eyes
+  strokeWeight(2);
+  fill("black");
+  circle(-10, -5, 5);
+  circle(10, -5, 5);
+  pop();
+}
+
+function makeButton3() {
+  push();
+  fill("thistle");
+  circle(menuButton.x3, menuButton.y, menuButton.size);
+  translate(menuButton.x3, menuButton.y);
+  scale(0.7);
+  drawSun(-30, 0);
+  drawMoon(30, 0);
+  pop();
+}
+
+function makeButton4() {
+  push();
+  fill("plum");
+  circle(menuButton.x4, menuButton.y, menuButton.size);
+  translate(menuButton.x4 - 10, menuButton.y - 10);
+  scale(1.6);
+  drawBanana(0, 0);
+  pop();
+}
+
+function makeButton5() {
+  push();
+  fill("lightyellow");
+  circle(menuButton.x5, menuButton.y, menuButton.size);
+  translate(menuButton.x5, menuButton.y);
+  scale(1.5);
+  drawHoney(0, 0);
+  pop();
 }
