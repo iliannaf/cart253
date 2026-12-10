@@ -1,16 +1,20 @@
 /**
- * Final Project
+ * Mini Games
  * Ilianna Faoro
  *
- * 5 mini games that the user can choose from
+ * 5 mini games that the user can choose from:
+ * 
  * Game 1: Starry Sky - Creating constellations
  * (Made using a past prototype of mine)
+ * 
  * Game 2: Bee Hockey - A bee themed game of hockey
  * (Made using a past prototype of mine that was based on code by Pippin Barr)
+ * 
  * Game 3: Astral TicTacToe - An astral themed game of TicTacToe
+ * 
  * Game 4: This Platformer is Bananas! - A platformer involving a monkey collecting bananas
+ * 
  * Game 5: Grizzly Maze - Help a bear get to its pot of honey
- *
  */
 
 "use strict";
