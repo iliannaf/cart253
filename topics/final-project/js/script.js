@@ -766,14 +766,6 @@ function game2instructions() {
   text("IJKL to move", canvasW * 0.931, canvasH * 0.088);
 }
 
-// function drawGame2Player1() {
-//   push();
-//   noStroke();
-//   fill(game2player1.fill);
-//   ellipse(game2player1.x, game2player1.y, game2player1.size);
-//   pop();
-// }
-
 function drawGame2Player1() {
   push();
   translate(game2player1.x, game2player1.y);
@@ -803,14 +795,6 @@ function drawGame2Player1() {
   pop();
 }
 
-// function drawGame2Player2() {
-//   push();
-//   noStroke();
-//   fill(game2player2.fill);
-//   ellipse(game2player2.x, game2player2.y, game2player2.size);
-//   pop();
-// }
-
 function drawGame2Player2() {
   push();
   translate(game2player2.x, game2player2.y);
@@ -839,14 +823,6 @@ function drawGame2Player2() {
 
   pop();
 }
-
-// function drawPuck() {
-//   push();
-//   noStroke();
-//   fill(puck.fill);
-//   ellipse(puck.x, puck.y, puck.size);
-//   pop();
-// }
 
 function drawPuck() {
   push();
@@ -923,14 +899,6 @@ function playerHitsPuck(player) {
   }
 }
 
-// function drawTarget() {
-//   push();
-//   noStroke();
-//   fill(game2target.fill);
-//   ellipse(game2target.x, game2target.y, game2target.size);
-//   pop();
-// }
-
 function drawTarget() {
   push();
   translate(game2target.x, game2target.y);
@@ -952,14 +920,6 @@ function drawTarget() {
 
   pop();
 }
-
-// function drawTarget2() {
-//   push();
-//   noStroke();
-//   fill(game2target2.fill);
-//   ellipse(game2target2.x, game2target2.y, game2target2.size);
-//   pop();
-// }
 
 function drawTarget2() {
   push();
