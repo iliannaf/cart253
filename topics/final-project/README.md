@@ -27,6 +27,10 @@ The players must move their bees to hit the flower into their bee hive in order 
 The first player to get five points wins.
 
 Game 3 - Astral TicTacToe
+This game consists of an astral / space themed version of classic TicTacToe.
+Instead of Xs and Os, the two players are assigned Suns or Moons.
+On their turn, a player will use the mouse to click one of the available squares on the board.
+The first player to get three in a row wins.
 
 Game 4 - This Platformer is Bananas!
 
