@@ -20,6 +20,11 @@ This game consists of a sky full of stars. The player can use the mouse to click
 They can also use the 'N' key to stop the current constellation and start a new one.
 
 Game 2 - Bee Hockey
+This game consists of a bee themed version of classic air hockey. 
+In this version, two bees are competing against each other for the same flower.
+The blue bee is controlled using the 'W''A''S''D' keys and the red bee is controlled using the 'I''J''K''L' keys.
+The players must move their bees to hit the flower into their bee hive in order to gain a point.
+The first player to get five points wins.
 
 Game 3 - Astral TicTacToe
 
