@@ -16,6 +16,8 @@ Each mini game has its own instructions written on its respective page.
 Controls include using the mouse, as well as the keyboard.
 
 Game 1 - Starry Sky
+This game consists of a sky full of stars. The player can use the mouse to click on stars and connect them together, to create their own unique constellations.
+They can also use the 'N' key to stop the current constellation and start a new one.
 
 Game 2 - Bee Hockey
 
