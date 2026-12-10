@@ -2,6 +2,8 @@
 
 ## [Project Link](topics/final-project/index.html)
 
+## Mini Games
+
 [Code](https://github.com/iliannaf/cart253/blob/main/topics/final-project/js/script.js)
 
 <img src="topics\version-control\version-control-workflow\images\menuPage.png" alt="Menu Page" width="600">
