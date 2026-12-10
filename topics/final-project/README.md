@@ -6,17 +6,16 @@ Ilianna Faoro
 
 ## Description
 
-This description should help the reader understand what the program is, anything they should know to be able to experience it (controls, special features, etc.), and what the desired user experience is. For example:
-
 This project is comprised of 5 different mini games.
 My hope is that anyone and everyone can find at least one game that they enjoy out of these five.
 The goal is to help people have fun!
 
 Each mini game has its own instructions written on its respective page. 
-Controls include using the mouse, as well as, the keyboard.
+Controls include using the mouse and the keyboard.
 
 Game 1 - Starry Sky
-This game consists of a sky full of stars. The player can use the mouse to click on stars and connect them together, to create their own unique constellations.
+This game consists of a sky full of stars. 
+The player can use the mouse to click on stars and connect them together, to create their own unique constellations.
 They can also use the 'N' key to stop the current constellation and start a new one.
 
 Game 2 - Bee Hockey
@@ -44,8 +43,6 @@ In this game, the player uses the ARROW keys to control a bear.
 The player must move the bear through the maze to reach a pot of honey.
 
 ## Attribution
-
-This bit should attribute any code, assets or other elements used taken from other sources. For example:
 
 This project uses [p5.js](https://p5js.org).
 Game 2 of this project was originally based on some code written by Pippin Barr from [this prototype](topics\version-control\version-control-workflow\index.html). 
