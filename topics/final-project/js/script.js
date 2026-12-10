@@ -169,16 +169,19 @@ let game5maze = [
 // SET UP
 function setup() {
   createCanvas(canvasW, canvasH);
+
   // Game 1
   createStars();
+
   // Game 2
   game2score1 = 0;
   game2score2 = 0;
+
   // Game 4
   resetGame4();
 }
 
-// functions for each game page
+// functions for each game page (menu and games 1-5)
 
 // MENU
 
@@ -214,6 +217,7 @@ function menuPage() {
  }
 
 // GAME 1
+
 function game1Page() {
   background(34, 39, 92);
 
@@ -284,6 +288,7 @@ function startGame1() {
 }
 
 // GAME 2
+
 function game2Page() {
   background(178, 230, 163);
 
@@ -292,28 +297,26 @@ function game2Page() {
   stroke("green");
   strokeWeight(2);
   line(canvasW / 2, 0, canvasW / 2, canvasH);
-
   noFill();
   stroke("green");
   ellipse(canvasW / 2, canvasH / 2, 300);
   pop();
 
-  game2instructions();
-
   if (game2score1 < 5 && game2score2 < 5) {
-    // BLUE PLAYER
+    // Blue bee
     if (blueUp) game2player2.y -= 5;
     if (blueDown) game2player2.y += 5;
     if (blueLeft) game2player2.x -= 5;
     if (blueRight) game2player2.x += 5;
 
-    // RED PLAYER
+    // Red bee
     if (redUp) game2player1.y -= 5;
     if (redDown) game2player1.y += 5;
     if (redLeft) game2player1.x -= 5;
     if (redRight) game2player1.x += 5;
   }
 
+  game2instructions();
   playerHitsPuck(game2player1);
   playerHitsPuck(game2player2);
   movePuck();
@@ -328,7 +331,7 @@ function game2Page() {
   game2win();
 }
 
-// Game 3
+// GAME 3
 
 function game3Page() {
   background("thistle");
@@ -338,8 +341,6 @@ function game3Page() {
   fill("black");
   textSize(25);
 
-  // if (game3winner !== "") {
-  //   text(game3winner + " wins!", canvasW / 2, canvasH * 0.1);
   if (game3winner === "X") {
     text("Sun wins!", canvasW / 2, canvasH * 0.1);
   } else if (game3winner === "O") {
@@ -347,7 +348,7 @@ function game3Page() {
   } else if (game3gameOver) {
     text("Tied", canvasW / 2, canvasH * 0.1);
   } else {
-    // text("Player " + currentPlayer + "'s turn", canvasW / 2, canvasH * 0.1);
+    
     if (currentPlayer === "X") {
       text("Sun's turn!", canvasW / 2, canvasH * 0.1);
     } else {
@@ -406,18 +407,16 @@ function game3Page() {
   );
 }
 
-// Game 4
+// GAME 4
 
 function game4Page() {
   background("skyblue");
 
-  // Instructions
+  // Instructions / score
   fill("black");
   textAlign(CENTER);
   textSize(18);
   text("Use ARROWS to move. Press SPACE to jump.", canvasW / 2, 30);
-
-  // Score
   textSize(25);
   text("Bananas: " + game4score + " / 10", canvasW / 2, 75);
 
@@ -445,14 +444,12 @@ function game4Page() {
     }
   }
 
-  // Draw monkey
   drawMonkey();
 
-  // Draw floor
+  // Draw floor with text
   noStroke();
   fill("darkgreen");
   rect(0, game4floor, canvasW, canvasH - game4floor);
-  // Text
   fill("white");
   textSize(15);
   text("Don't touch the ground!", canvasW / 2, game4floor + 12);
@@ -470,18 +467,17 @@ function game4Page() {
   }
 }
 
-// Game 5
+// GAME 5
 
 function game5Page() {
   background("lightyellow");
   moveBear();
 
-  // Title
+  // Instructions
   fill("saddlebrown");
   textAlign(CENTER);
   textSize(35);
   text("Grizzly Maze!", canvasW / 2, 40);
-
   textSize(18);
   fill("black");
   text("Help Bear get to the honey. Use ARROWS to move.", canvasW / 2, 72);
@@ -516,7 +512,7 @@ function game5Page() {
     maze.y + 7 * maze.size + 30
   );
 
-  // Winning screen
+  // Show if win
   if (game5won) {
     fill(0, 0, 0, 180);
     rect(0, 0, canvasW, canvasH);
@@ -653,7 +649,7 @@ function keyPressed() {
     }
   }
 
-  // Game 5
+  // Restart game 5
   if (currentPage === "game5" && key === " " && game5won) {
     resetGame5();
   }
@@ -675,17 +671,17 @@ function drawGame2Player1() {
   push();
   translate(game2player1.x, game2player1.y);
 
-  // Wings
+  // wings
   fill("salmon");
   stroke("black");
   ellipse(-15, -25, 22, 30);
   ellipse(15, -25, 22, 30);
 
-  // Body
+  // body
   fill("gold");
   ellipse(0, 0, 65, 55);
 
-  // Black stripes
+  // stripes
   stroke("black");
   strokeWeight(7);
   line(-10, -23, -10, 23);
@@ -696,7 +692,6 @@ function drawGame2Player1() {
   fill("black");
   circle(-10, -5, 5);
   circle(10, -5, 5);
-
   pop();
 }
 
@@ -704,17 +699,17 @@ function drawGame2Player2() {
   push();
   translate(game2player2.x, game2player2.y);
 
-  // Wings
+  // wings
   fill("lightblue");
   stroke("black");
   ellipse(-15, -25, 22, 30);
   ellipse(15, -25, 22, 30);
 
-  // Body
+  // body
   fill("gold");
   ellipse(0, 0, 65, 55);
 
-  // Black stripes
+  // stripes
   stroke("black");
   strokeWeight(7);
   line(-10, -23, -10, 23);
@@ -725,7 +720,6 @@ function drawGame2Player2() {
   fill("black");
   circle(-10, -5, 5);
   circle(10, -5, 5);
-
   pop();
 }
 
@@ -733,7 +727,7 @@ function drawPuck() {
   push();
   translate(puck.x, puck.y);
 
-  // Flower petals
+  // petals
   noStroke();
   fill("blueviolet");
 
@@ -744,7 +738,7 @@ function drawPuck() {
     pop();
   }
 
-  // Flower centre
+  // centre
   fill("yellow");
   circle(0, 0, 23);
 
@@ -752,7 +746,7 @@ function drawPuck() {
 }
 
 function movePuck() {
-  // Move the puck
+  // Move puck
   puck.x += puck.speedX;
   puck.y += puck.speedY;
 
@@ -763,7 +757,7 @@ function movePuck() {
   if (abs(puck.speedX) < 0.1) puck.speedX = 0;
   if (abs(puck.speedY) < 0.1) puck.speedY = 0;
 
-  // Keep puck inside the canvas
+  // constrain puck to canvas
   if (puck.x < puck.size / 2) {
     puck.x = puck.size / 2;
     puck.speedX *= -1;
@@ -789,14 +783,13 @@ function playerHitsPuck(player) {
   let d = dist(player.x, player.y, puck.x, puck.y);
 
   if (d < player.size / 2 + puck.size / 2) {
-    // Find direction from player to puck
+    // direction
     let angle = atan2(puck.y - player.y, puck.x - player.x);
 
-    // Push puck away from player
+    // repel puck
     puck.speedX = cos(angle) * 8;
     puck.speedY = sin(angle) * 8;
 
-    // Move puck outside the player
     let minDistance = player.size / 2 + puck.size / 2;
 
     puck.x = player.x + cos(angle) * minDistance;
@@ -805,46 +798,40 @@ function playerHitsPuck(player) {
 }
 
 function drawTarget() {
+  // Beehive red
   push();
   translate(game2target.x, game2target.y);
-
   stroke("saddlebrown");
   strokeWeight(4);
   fill("goldenrod");
 
-  // Stacked hive layers
   ellipse(0, 35, 155, 90);
   ellipse(0, 0, 135, 80);
   ellipse(0, -35, 105, 70);
   ellipse(0, -65, 65, 55);
 
-  // Entrance
   fill("red");
   noStroke();
   ellipse(0, 45, 35);
-
   pop();
 }
 
 function drawTarget2() {
+  // Beehive blue
   push();
   translate(game2target2.x, game2target2.y);
-
   stroke("saddlebrown");
   strokeWeight(4);
   fill("goldenrod");
 
-  // Stacked hive layers
   ellipse(0, 35, 155, 90);
   ellipse(0, 0, 135, 80);
   ellipse(0, -35, 105, 70);
   ellipse(0, -65, 65, 55);
 
-  // Entrance
   fill("blue");
   noStroke();
   ellipse(0, 45, 35);
-
   pop();
 }
 
@@ -874,11 +861,10 @@ function game2checkGoal2() {
 
 function game2win() {
   if (game2score1 >= 5 || game2score2 >= 5) {
-    // Dark background
+    // change background
     fill(0, 0, 0, 180);
     rect(0, 0, canvasW, canvasH);
 
-    // Winner message
     textAlign(CENTER, CENTER);
     textSize(45);
 
@@ -897,7 +883,7 @@ function game2win() {
 }
 
 function constrainPlayersGame2() {
-  // Keep red player inside the canvas
+  // constrain red player to canvas
   game2player1.x = constrain(
     game2player1.x,
     game2player1.size / 2,
@@ -910,7 +896,7 @@ function constrainPlayersGame2() {
     canvasH - game2player1.size / 2,
   );
 
-  // Keep blue player inside the canvas
+  // constrain blue player to canvas
   game2player2.x = constrain(
     game2player2.x,
     game2player2.size / 2,
@@ -972,7 +958,7 @@ function game3mousePressed() {
     return;
   }
 
-  // Check if mouse is inside the board
+  // Check if mouse is on the board
   if (
     mouseX >= boardX &&
     mouseX <= boardX + boardSize &&
@@ -982,13 +968,13 @@ function game3mousePressed() {
     let col = floor((mouseX - boardX) / cellSize);
     let row = floor((mouseY - boardY) / cellSize);
 
-    // Only play if the square is empty
+    // check if the square is empty
     if (board[row][col] === "") {
       board[row][col] = currentPlayer;
 
       checkGame3Winner();
 
-      // Switch players if nobody has won
+      // give each player a turn
       if (game3winner === "" && !game3gameOver) {
         if (currentPlayer === "X") {
           currentPlayer = "O";
@@ -1072,7 +1058,7 @@ function drawSun(x, y) {
   push();
   translate(x, y);
 
-  // Sun rays
+  // lines
   stroke("orange");
   strokeWeight(5);
 
@@ -1083,7 +1069,7 @@ function drawSun(x, y) {
     pop();
   }
 
-  // Sun body
+  // circle
   stroke("orange");
   strokeWeight(2);
   fill("yellow");
@@ -1095,12 +1081,12 @@ function drawMoon(x, y) {
   push();
   translate(x, y);
 
-  // Moon body
+  // circle
   noStroke();
   fill("mediumpurple");
   circle(0, 0, 55);
 
-  // Crescent shape
+  // second circle cuts into the first
   fill("thistle");
   circle(15, -10, 48);
   pop();
@@ -1129,7 +1115,7 @@ function moveMonkey() {
 
   monkey.onGround = false;
 
-  // Check platform collisions
+  // Check if on a platform
   for (let i = 0; i < game4platforms.length; i++) {
     let p = game4platforms[i];
 
@@ -1148,13 +1134,13 @@ function moveMonkey() {
     }
   }
 
-  // Check if monkey touches the floor
+  // monkey touches the floor
   if (monkey.y + monkey.h >= game4floor) {
     resetGame4();
     return;
   }
 
-  // Check banana collection
+  // banana collection
   for (let i = 0; i < game4bananas.length; i++) {
     let b = game4bananas[i];
 
@@ -1173,7 +1159,7 @@ function moveMonkey() {
     }
   }
 
-  // Check for victory
+  // win when you collect 10
   if (game4score >= 10) {
     game4won = true;
   }
@@ -1197,8 +1183,6 @@ function drawMonkey() {
   noStroke();
   fill("saddlebrown");
   ellipse(x + 22, y + 38, 38, 42);
-
-  // Belly
   fill("tan");
   ellipse(x + 22, y + 42, 23, 27);
 
@@ -1238,7 +1222,6 @@ function drawMonkey() {
   // Legs
   line(x + 12, y + 54, x + 8, y + 60);
   line(x + 32, y + 54, x + 36, y + 60);
-
   pop();
 }
 
@@ -1246,18 +1229,18 @@ function drawBanana(x, y) {
   push();
   translate(x, y);
 
-  // Banana shape
+  // outline
   noFill();
   stroke("gold");
   strokeWeight(12);
   arc(0, 0, 30, 40, 0, HALF_PI);
 
-  // Banana outline
+  // inner line
   stroke("orange");
   strokeWeight(2);
   arc(0, 0, 30, 40, 0, HALF_PI);
 
-  // Banana end
+  // brown thing
   stroke("saddlebrown");
   strokeWeight(6);
   point(15, -4);
@@ -1298,8 +1281,6 @@ function drawBear(x, y) {
   strokeWeight(2);
   circle(-15, -17, 22);
   circle(15, -17, 22);
-
-  // Inner ears
   fill("tan");
   circle(-15, -17, 12);
   circle(15, -17, 12);
@@ -1307,8 +1288,6 @@ function drawBear(x, y) {
   // Head
   fill("saddlebrown");
   circle(0, 0, 43);
-
-  // Face
   fill("wheat");
   ellipse(0, 9, 23, 17);
 
@@ -1316,8 +1295,6 @@ function drawBear(x, y) {
   fill("white");
   circle(-8, -7, 9);
   circle(8, -7, 9);
-
-  // Inner eyes
   fill("black");
   circle(-8, -6, 2);
   circle(8, -6, 2);
@@ -1344,7 +1321,7 @@ function drawHoney(x, y) {
   fill("gold");
   ellipse(x, y - 10, 42, 12);
 
-  // Label
+  // text
   fill("yellow");
   noStroke();
   rect(x - 13, y + 2, 26, 12);
