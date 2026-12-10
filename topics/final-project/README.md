@@ -57,7 +57,7 @@ The player must move the bear through the maze to reach a pot of honey.
 ## Attribution
 
 This project uses [p5.js](https://p5js.org).
-Game 2 of this project was originally based on some code written by Pippin Barr from [this prototype](topics\version-control\version-control-workflow\index.html). 
+Game 2 of this project was originally based on some code written by Pippin Barr from [this prototype](topics\weekly-challenges\conditionals-challenge\index.html). 
 
 ## License
 
