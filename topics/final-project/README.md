@@ -30,7 +30,7 @@ Game 5 - Grizzly Maze
 This bit should attribute any code, assets or other elements used taken from other sources. For example:
 
 This project uses [p5.js](https://p5js.org).
-Game 2 of this project was originally based on some code written by Pippin Barr from [this prototype](). 
+Game 2 of this project was originally based on some code written by Pippin Barr from [this prototype](topics\version-control\version-control-workflow\index.html). 
 
 ## License
 
