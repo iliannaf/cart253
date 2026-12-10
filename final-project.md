@@ -66,7 +66,15 @@ For next week, I still need to make the other two mini games for my project. I w
 
 ### Journal 4 - December 10, 2026 {#final-journal-4}
 
-Journal Text
+This week was the fourth and final week of working on the final project for CART253. I was able to create the fourth and fifth mini games, design the home page and fill in the README file for this project. 
+
+For the fourth mini game of my project, I was able to make the platformer that I originally wanted to make. I knew that I wanted the game to involve a character jumping from platform to platform in order to collect items, so I brainstormed some possible themes. In the end, I decided to make a monkey that needed to jump across platforms to collect bananas. The player controls the monkey using the left and right arrow keys and the space bar to jump. They need to collect ten bananas in order to win. While making this game, I was surprised because I thought that it was going to be a lot more difficult than it actually was.
+
+For the fifth mini game of my project, I did not have any ideas that I had come up with during the previous weeks. While thinking of what I wanted to make, I decided that I should make something different from the mini games that I had already made. In the end, I settled on making a maze. Just like game four, I wanted to give game five a theme. I decided to make the player control a bear, that needed to make its way through a maze to get to a pot of honey. Making the maze made me feel similar to how I felt making the TicTacToe game, because I used arrays to make both grid systems. Making both games made me realize just how versatile arrays can be and how much I still do not know about them.
+
+For the menu page of the project, I wanted each button to be reminiscent of their respective mini games. For the first button, I made it dark blue and put some stars on it. For the second button, I made it green and drew a bee on it, the same way that the players' characters are in the game. For the third button, I made it purple and added the sun and moon drawings from the game. For the fourth button, I made it purple and added a banana drawing from the game. For the fifth button, I made it yellow and added the same honey pot drawing from the game. In the end, I am happy with how playful the buttons look.
+
+Overall, I am very happy with how my final project turned out. I am glad that I was able to make all five of the games that I wanted to make in time. The fact that this is the end of this project is a little bittersweet, because on one hand I am very glad that I no longer have to worry about making this project work, but on the other hand it was fun getting to create these mini games. In the future, I am excited to continue using P5.js to make other projects.
 
 <img src="topics\version-control\version-control-workflow\images\thisplatformerisbananas.png" alt="Game 4" width="600">
 <img src="topics\version-control\version-control-workflow\images\grizzlymaze.png" alt="Game 5" width="600">
