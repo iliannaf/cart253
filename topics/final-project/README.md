@@ -33,6 +33,10 @@ On their turn, a player will use the mouse to click one of the available squares
 The first player to get three in a row wins.
 
 Game 4 - This Platformer is Bananas!
+This game consists of a simple platformer / adventure game.
+In this game, the player controls a monkey using the ARROW keys to move and SPACE to jump.
+The goal is to get the monkey to collect all ten bananas that are scattered across the platforms.
+However, if the monkey touches the floor, the game resets and the player must start over from the beginning.
 
 Game 5 - Grizzly Maze
 
