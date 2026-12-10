@@ -66,9 +66,11 @@ For next week, I still need to make the other two mini games for my project. I w
 
 ### Journal 4 - December 10, 2026 {#final-journal-4}
 
-<!-- Journal Text
+Journal Text
 
-<img src="topics\version-control\version-control-workflow\images\starrySky2.png" alt="Starry Sky V2" width="600"> -->
+<img src="topics\version-control\version-control-workflow\images\thisplatformerisbananas.png" alt="Game 4" width="600">
+<img src="topics\version-control\version-control-workflow\images\grizzlymaze.png" alt="Game 5" width="600">
+<img src="topics\version-control\version-control-workflow\images\menuPage.png" alt="Menu Page" width="600">
 
 ---
 
