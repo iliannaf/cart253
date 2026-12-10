@@ -4,6 +4,8 @@
 
 [Code](https://github.com/iliannaf/cart253/blob/main/topics/final-project/js/script.js)
 
+<img src="topics\version-control\version-control-workflow\images\menuPage.png" alt="Menu Page" width="600">
+
 ## [Journal 1 - November 19, 2026](#final-journal-1)
 
 ## [Journal 2 - November 26, 2026](#final-journal-2)
