@@ -13,7 +13,7 @@ My hope is that anyone and everyone can find at least one game that they enjoy o
 The goal is to help people have fun!
 
 Each mini game has its own instructions written on its respective page. 
-Controls include using the mouse, as well as the keyboard.
+Controls include using the mouse, as well as, the keyboard.
 
 Game 1 - Starry Sky
 This game consists of a sky full of stars. The player can use the mouse to click on stars and connect them together, to create their own unique constellations.
@@ -39,6 +39,9 @@ The goal is to get the monkey to collect all ten bananas that are scattered acro
 However, if the monkey touches the floor, the game resets and the player must start over from the beginning.
 
 Game 5 - Grizzly Maze
+This game consists of a very simple maze.
+In this game, the player uses the ARROW keys to control a bear.
+The player must move the bear through the maze to reach a pot of honey.
 
 ## Attribution
 
