@@ -141,29 +141,6 @@ let game4platforms = [
   { x: 220, y: 110, w: 100, h: 20 },
 ];
 
-function resetGame4() {
-  monkey.x = 80;
-  monkey.y = 520;
-  monkey.velocityY = 0;
-  monkey.onGround = false;
-
-  game4score = 0;
-  game4won = false;
-
-  game4bananas = [
-    { x: 200, y: 555, collected: false },
-    { x: 420, y: 475, collected: false },
-    { x: 690, y: 395, collected: false },
-    { x: 975, y: 315, collected: false },
-    { x: 1150, y: 385, collected: false },
-    { x: 650, y: 235, collected: false },
-    { x: 380, y: 155, collected: false },
-    { x: 100, y: 75, collected: false },
-    { x: 260, y: 75, collected: false },
-    { x: 100, y: 375, collected: false },
-  ];
-}
-
 // Game 5
 const bear = {
   x: 1,
@@ -1285,6 +1262,29 @@ function drawBanana(x, y) {
   strokeWeight(6);
   point(15, -4);
   pop();
+}
+
+function resetGame4() {
+  monkey.x = 80;
+  monkey.y = 520;
+  monkey.velocityY = 0;
+  monkey.onGround = false;
+
+  game4score = 0;
+  game4won = false;
+
+  game4bananas = [
+    { x: 200, y: 555, collected: false },
+    { x: 420, y: 475, collected: false },
+    { x: 690, y: 395, collected: false },
+    { x: 975, y: 315, collected: false },
+    { x: 1150, y: 385, collected: false },
+    { x: 650, y: 235, collected: false },
+    { x: 380, y: 155, collected: false },
+    { x: 100, y: 75, collected: false },
+    { x: 260, y: 75, collected: false },
+    { x: 100, y: 375, collected: false },
+  ];
 }
 
 // GAME 5
