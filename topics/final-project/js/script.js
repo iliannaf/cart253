@@ -6,6 +6,7 @@
  * Game 1: Starry Sky - Creating constellations
  * Game 2: Bee Hockey - A bee themed game of hockey
  * Game 3: Astral TicTacToe - An astral themed game of TicTacToe
+ * Game 4: This Platformer is Bananas! - A platformer involving a monkey collecting bananas
  *
  */
 
@@ -112,7 +113,7 @@ const monkey = {
   speed: 5,
   velocityY: 0,
   gravity: 0.6,
-  jumpPower: -13,
+  jumpPower: -11,
   onGround: false,
 };
 
@@ -122,13 +123,15 @@ let game4won = false;
 const game4floor = 680;
 
 let game4platforms = [
-  { x: 40, y: 590, w: 230, h: 20 },
+  { x: 40, y: 590, w: 200, h: 20 },
   { x: 330, y: 510, w: 190, h: 20 },
-  { x: 590, y: 430, w: 190, h: 20 },
-  { x: 850, y: 350, w: 200, h: 20 },
-  { x: 600, y: 270, w: 180, h: 20 },
-  { x: 320, y: 190, w: 190, h: 20 },
-  { x: 50, y: 110, w: 170, h: 20 },
+  { x: 620, y: 450, w: 160, h: 20 },
+  { x: 930, y: 510, w: 100, h: 20 },
+  { x: 1100, y: 420, w: 100, h: 20 },
+  { x: 400, y: 360, w: 150, h: 20 },
+  { x: 200, y: 275, w: 150, h: 20 },
+  { x: 50, y: 190, w: 100, h: 20 },
+  { x: 220, y: 110, w: 100, h: 20 },
 ];
 
 let game4bananas = [];
@@ -144,15 +147,15 @@ function resetGame4() {
 
   game4bananas = [
     { x: 200, y: 555, collected: false },
-    { x: 370, y: 475, collected: false },
-    { x: 460, y: 475, collected: false },
-    { x: 630, y: 395, collected: false },
-    { x: 730, y: 395, collected: false },
-    { x: 900, y: 315, collected: false },
-    { x: 1000, y: 315, collected: false },
+    { x: 420, y: 475, collected: false },
+    { x: 690, y: 395, collected: false },
+    { x: 975, y: 315, collected: false },
+    { x: 1150, y: 385, collected: false },
     { x: 650, y: 235, collected: false },
     { x: 380, y: 155, collected: false },
     { x: 100, y: 75, collected: false },
+    { x: 260, y: 75, collected: false },
+    { x: 100, y: 375, collected: false },
   ];
 }
 
@@ -421,7 +424,6 @@ function game4Page() {
     let p = game4platforms[i];
 
     fill("saddlebrown");
-    stroke("black");
     strokeWeight(2);
     rect(p.x, p.y, p.w, p.h);
 
@@ -440,33 +442,30 @@ function game4Page() {
   // Draw monkey
   drawMonkey();
 
-  // Draw deadly floor
+  // Draw floor
   noStroke();
   fill("darkgreen");
   rect(0, game4floor, canvasW, canvasH - game4floor);
-
+  // Text
   fill("white");
   textSize(15);
   text("Don't touch the ground!", canvasW / 2, game4floor + 12);
 
-  // Winning message
+  // Win message
   if (game4won) {
     fill(0, 0, 0, 180);
     rect(0, 0, canvasW, canvasH);
-
     fill("yellow");
     textSize(55);
     text("YOU WIN!", canvasW / 2, canvasH / 2 - 30);
-
     fill("white");
     textSize(25);
-    text("You collected all 10 bananas!", canvasW / 2, canvasH / 2 + 25);
-
     text("Press SPACE to play again.", canvasW / 2, canvasH / 2 + 75);
   }
 }
 
 // Game 5
+
 function game5Page() {
   background("orange");
   text("Game 5", canvasW / 2, canvasH / 2);
@@ -1197,7 +1196,7 @@ function drawMonkey() {
 
   // Nose
   fill("black");
-  ellipse(x + 22, y + 18, 7, 5);
+  ellipse(x + 22, y + 18, 7, 3);
 
   // Smile
   noFill();
@@ -1212,8 +1211,8 @@ function drawMonkey() {
   line(x + 37, y + 32, x + 44, y + 48);
 
   // Legs
-  line(x + 12, y + 52, x + 8, y + 60);
-  line(x + 32, y + 52, x + 36, y + 60);
+  line(x + 12, y + 54, x + 8, y + 60);
+  line(x + 32, y + 54, x + 36, y + 60);
 
   pop();
 }
